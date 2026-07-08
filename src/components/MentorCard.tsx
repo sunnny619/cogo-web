@@ -3,11 +3,8 @@ import type { MentorPart } from '../types/mentor';
 import { CogoTextStyle } from '../styles/typography';
 import { TagList } from './TagPill';
 
-const FALLBACK_IMAGE =
-  'data:image/svg+xml;utf8,' +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="150"><rect width="100%" height="100%" fill="#EBEBF0"/></svg>`,
-  );
+/** Ported from Flutter's errorBuilder fallback to assets/default_img.png. */
+const FALLBACK_IMAGE = '/images/default_img.png';
 
 /**
  * Ported from lib/common/widgets/profile_card.dart (ProfileCard).

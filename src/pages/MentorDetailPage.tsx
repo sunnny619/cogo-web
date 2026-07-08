@@ -39,7 +39,11 @@ export function MentorDetailPage() {
         {mentor && (
           <>
             <img
-              src={mentor.imageUrl}
+              src={mentor.imageUrl || '/images/default_img.png'}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/images/default_img.png';
+              }}
               alt={mentor.mentorName}
               style={{
                 width: '100%',
