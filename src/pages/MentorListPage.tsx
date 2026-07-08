@@ -30,7 +30,7 @@ export function MentorListPage() {
         }}
       >
         <div style={{ padding: '16px 16px 0' }}>
-          <span style={{ fontFamily: 'var(--font-bold)', fontSize: 18 }}>COGO</span>
+          <img src="/images/cogo_logo.svg" alt="COGO" height={18} />
         </div>
         <nav style={{ display: 'flex', padding: '12px 8px 0' }}>
           {TABS.map((tab) => {
@@ -74,7 +74,7 @@ export function MentorListPage() {
       <main style={{ flex: 1, padding: '8px 16px', display: 'flex', flexDirection: 'column', gap: 16 }}>
         {loading && <StatusMessage text="불러오는 중..." />}
         {error && <StatusMessage text="멘토 목록을 불러오지 못했어요." />}
-        {!loading && !error && mentors.length === 0 && <StatusMessage text="등록된 코고 멘토가 없어요" />}
+        {!loading && !error && mentors.length === 0 && <EmptyState />}
         {mentors.map((mentor) => (
           <MentorCard key={mentor.mentorId} mentor={mentor} />
         ))}
@@ -85,8 +85,28 @@ export function MentorListPage() {
 
 function StatusMessage({ text }: { text: string }) {
   return (
-    <div style={{ padding: '60px 0', textAlign: 'center', ...CogoTextStyle.body14, color: 'var(--cogo-gray-03)' }}>
+    <div style={{ width: '100%', padding: '60px 0', textAlign: 'center', ...CogoTextStyle.body14, color: 'var(--cogo-gray-03)' }}>
       {text}
+    </div>
+  );
+}
+
+/** Ported from the empty branch of _buildProfileCardList in home_screen.dart. */
+function EmptyState() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        padding: '60px 0',
+      }}
+    >
+      <img src="/images/empty.png" alt="" height={150} />
+      <p style={{ ...CogoTextStyle.body14, color: 'var(--cogo-gray-03)', marginTop: 20 }}>
+        등록된 코고 멘토가 없어요
+      </p>
     </div>
   );
 }
