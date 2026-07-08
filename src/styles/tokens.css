@@ -1,0 +1,63 @@
+/*
+  Design tokens ported 1:1 from the Flutter app:
+  lib/constants/colors.dart (CogoColor) and
+  lib/common/widgets/atoms/texts/styles.dart (CogoTextStyle)
+*/
+:root {
+  --cogo-main: #000000;
+  --cogo-sub1: #ffffff;
+
+  --cogo-gray-05: #000000; /* systemGray05 == main */
+  --cogo-gray-04: #626262;
+  --cogo-gray-03: #aeaeb2;
+  --cogo-gray-02: #ebebf0;
+  --cogo-gray-01: #f4f4f4;
+
+  --cogo-white50: #ffffff;
+  --cogo-red: #ff3b30;
+
+  --font-regular: 'Pretendard Variable', -apple-system, sans-serif;
+  --font-light: 'Pretendard Variable', -apple-system, sans-serif;
+  --font-medium: 'Pretendard Variable', -apple-system, sans-serif;
+  --font-semibold: 'Pretendard Variable', -apple-system, sans-serif;
+  --font-bold: 'Pretendard Variable', -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-regular);
+  color: var(--cogo-gray-05);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Mobile-app-like constrained viewport, matching the Flutter web fallback (320-430px) */
+.app-viewport {
+  max-width: 430px;
+  min-width: 320px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #ffffff;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
