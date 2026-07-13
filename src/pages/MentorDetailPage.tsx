@@ -25,8 +25,8 @@ export function MentorDetailPage() {
           borderBottom: `1px solid var(--cogo-gray-02)`,
         }}
       >
-        <Link to="/" style={{ ...CogoTextStyle.body16, marginRight: 12 }}>
-          ←
+        <Link to="/" style={{ display: 'flex', width: 24 }}>
+          <img src="/icons/chevron_left.svg" alt="뒤로가기" width={14} height={19} />
         </Link>
         <span style={{ ...CogoTextStyle.body20, flex: 1, textAlign: 'center', marginRight: 24 }}>
           {mentor ? `${mentor.mentorName} 멘토님` : ''}
