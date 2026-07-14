@@ -21,6 +21,25 @@ export interface MentorDetail {
   imageUrl: string;
 }
 
+export interface PossibleDate {
+  possibleDateId: string;
+  mentorId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+}
+
+export type ApplicationStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';
+
+export interface Application {
+  applicationId: string;
+  mentorId: string;
+  possibleDateId: string;
+  memo: string;
+  status: ApplicationStatus;
+  createdAt: string;
+}
+
 /** Mock data standing in for GET /api/v2/mentors/list and GET /api/v2/mentors/{id}. */
 export const mentors: (MentorPart & MentorDetail)[] = [
   {
@@ -99,3 +118,16 @@ export const mentors: (MentorPart & MentorDetail)[] = [
     introductionAnswer2: '커피챗 매칭 앱 개발 및 운영 1년',
   },
 ];
+
+export const possibleDates: PossibleDate[] = [
+  { possibleDateId: '101', mentorId: '1', date: '2026-07-15', startTime: '10:00', endTime: '10:30' },
+  { possibleDateId: '102', mentorId: '1', date: '2026-07-15', startTime: '14:00', endTime: '14:30' },
+  { possibleDateId: '103', mentorId: '1', date: '2026-07-16', startTime: '19:00', endTime: '19:30' },
+  { possibleDateId: '201', mentorId: '2', date: '2026-07-15', startTime: '11:00', endTime: '11:30' },
+  { possibleDateId: '202', mentorId: '2', date: '2026-07-17', startTime: '20:00', endTime: '20:30' },
+  { possibleDateId: '301', mentorId: '3', date: '2026-07-16', startTime: '13:00', endTime: '13:30' },
+  { possibleDateId: '401', mentorId: '4', date: '2026-07-18', startTime: '15:00', endTime: '15:30' },
+  { possibleDateId: '501', mentorId: '5', date: '2026-07-19', startTime: '16:00', endTime: '16:30' },
+];
+
+export const applications: Application[] = [];
