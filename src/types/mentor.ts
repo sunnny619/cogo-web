@@ -22,3 +22,26 @@ export interface MentorDetail {
   introductionAnswer2: string;
   imageUrl: string;
 }
+
+export interface PossibleDate {
+  possibleDateId: string;
+  mentorId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+}
+
+export type ApplicationStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';
+
+export interface Application {
+  applicationId: string;
+  mentorId: string;
+  mentorName: string;
+  possibleDateId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  memo: string;
+  status: ApplicationStatus;
+  createdAt: string;
+}

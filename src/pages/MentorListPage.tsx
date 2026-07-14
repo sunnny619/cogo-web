@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { GET_MENTORS } from '../graphql/queries';
 import type { MentorPart } from '../types/mentor';
@@ -29,8 +30,11 @@ export function MentorListPage() {
           borderBottom: `1px solid var(--cogo-gray-02)`,
         }}
       >
-        <div style={{ padding: '16px 16px 0' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 16px 0' }}>
           <img src="/images/cogo_logo.svg" alt="COGO" height={18} />
+          <Link to="/applications" style={{ ...CogoTextStyle.body12, textDecoration: 'underline' }}>
+            내 코고함
+          </Link>
         </div>
         <nav style={{ display: 'flex', padding: '12px 8px 0' }}>
           {TABS.map((tab) => {

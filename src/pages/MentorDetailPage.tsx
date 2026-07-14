@@ -1,13 +1,15 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { GET_MENTOR_DETAIL } from '../graphql/queries';
 import type { MentorDetail } from '../types/mentor';
 import { CogoTextStyle } from '../styles/typography';
 import { TagList } from '../components/TagPill';
+import { PrimaryButton } from '../components/PrimaryButton';
 
 /** Ported from lib/features/home/profile/profile_detail_screen.dart (ProfileDetailScreen). */
 export function MentorDetailPage() {
   const { mentorId } = useParams<{ mentorId: string }>();
+  const navigate = useNavigate();
   const { data, loading, error } = useQuery<{ mentor: MentorDetail }>(GET_MENTOR_DETAIL, {
     variables: { mentorId },
     skip: !mentorId,
@@ -66,21 +68,13 @@ export function MentorDetailPage() {
             <Section heading="이런 분야에서 멘토링이 가능해요" body={mentor.introductionAnswer1} />
             <Section heading="이런 경험들을 해왔어요" body={mentor.introductionAnswer2} />
 
-            <button
-              style={{
-                ...CogoTextStyle.body16,
-                color: 'var(--cogo-white50)',
-                background: 'var(--cogo-main)',
-                border: 'none',
-                borderRadius: 12,
-                width: '100%',
-                padding: '16px 0',
-                marginTop: 30,
-                cursor: 'pointer',
-              }}
+            <PrimaryButton
+              type="button"
+              onClick={() => navigate(`/mentors/${mentor.mentorId}/schedule`)}
+              style={{ marginTop: 30 }}
             >
               코고 신청하기
-            </button>
+            </PrimaryButton>
           </>
         )}
       </main>

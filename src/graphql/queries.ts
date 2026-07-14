@@ -30,3 +30,49 @@ export const GET_MENTOR_DETAIL = gql`
     }
   }
 `;
+
+export const GET_POSSIBLE_DATES = gql`
+  query GetPossibleDates($mentorId: ID!) {
+    possibleDates(mentorId: $mentorId) {
+      possibleDateId
+      mentorId
+      date
+      startTime
+      endTime
+    }
+  }
+`;
+
+export const GET_MY_APPLICATIONS = gql`
+  query GetMyApplications {
+    myApplications {
+      applicationId
+      mentorId
+      mentorName
+      possibleDateId
+      date
+      startTime
+      endTime
+      memo
+      status
+      createdAt
+    }
+  }
+`;
+
+export const CREATE_APPLICATION = gql`
+  mutation CreateApplication($input: CreateApplicationInput!) {
+    createApplication(input: $input) {
+      applicationId
+      mentorId
+      mentorName
+      possibleDateId
+      date
+      startTime
+      endTime
+      memo
+      status
+      createdAt
+    }
+  }
+`;
